@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TON NFT Transfer</title>
+
+  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 25px;
+      background: #10131b;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 430px;
+      margin: 60px auto;
+      padding: 25px;
+      background: #1b2030;
+      border: 1px solid #343b50;
+      border-radius: 20px;
+    }
+
+    h1 { font-size: 27px; }
+
+    p {
+      color: #aab2c5;
+      line-height: 1.6;
+    }
+
+    .connect {
+      margin: 25px 0;
+    }
+
+    .notice {
+      background: #252d40;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      color: #b8c5dc;
+    }
+
+    #wallet {
+      margin-top: 20px;
+      color: #80e0a0;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>TON NFT Transfer</h1>
+
+    <p>
+      Безопасная передача NFT в сети TON.
+    </p>
+
+    <div class="connect" id="connect"></div>
+
+    <div id="wallet"></div>
+
+    <div class="notice">
+      Подключение кошелька не означает передачу активов.
+      Каждая передача требует отдельного ознакомления
+      с условиями и подтверждения владельца.
+      Никогда не вводите seed-фразу.
+    </div>
+  </div>
+
+  <script>
+    const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+      manifestUrl:
+        'https://zvezdadanna11-afk.github.io/ton-nft-transfer/tonconnect-manifest.json',
+      buttonRootId: 'connect'
+    });
+
+    tonConnectUI.onStatusChange(wallet => {
+      const output = document.getElementById('wallet');
+
+      if (wallet) {
+        output.textContent =
+          'Кошелёк подключён: ' +
+          wallet.account.address;
+      } else {
+        output.textContent = '';
+      }
+    });
+  </script>
+</body>
+</html>
